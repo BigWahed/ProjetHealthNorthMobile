@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/patient.dart';
 import 'dossier_screen.dart';
 import 'login_screen.dart';
+import 'reservations_screen.dart';
 
 // Ecran simple affiche apres connexion reussie.
 // On montre un message de bienvenue et des cartes de menu.
@@ -44,10 +45,23 @@ class DashboardScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Text('Mes reservations'),
+                  InkWell(
+                    onTap: () {
+                      // Navigation vers la page "Mes reservations".
+                      // On transmet le patient pour reutiliser patient.id.
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext context) =>
+                              ReservationsScreen(patient: patient),
+                        ),
+                      );
+                    },
+                    child: const Card(
+                      child: Padding(
+                        padding: EdgeInsets.all(16),
+                        child: Text('Mes reservations'),
+                      ),
                     ),
                   ),
                   const Card(
