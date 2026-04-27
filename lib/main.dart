@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'screens/api_test_screen.dart';
+import 'screens/login_screen.dart';
 
 // Point d'entree de l'application.
-// On lance simplement notre ecran de test API.
+// On lance maintenant l'ecran de connexion.
 void main() {
   runApp(const HealthNorthApp());
 }
 
 // Widget principal de l'application.
-// Pour cette premiere etape, on affiche uniquement l'ecran ApiTestScreen.
+// Pour cette etape, l'ecran principal est LoginScreen.
 class HealthNorthApp extends StatelessWidget {
   const HealthNorthApp({super.key});
 
@@ -17,7 +17,7 @@ class HealthNorthApp extends StatelessWidget {
     return MaterialApp(
       title: 'Health NORTH',
       debugShowCheckedModeBanner: false,
-      home: const ApiTestScreen(),
+      home: const LoginScreen(),
     );
   }
 }

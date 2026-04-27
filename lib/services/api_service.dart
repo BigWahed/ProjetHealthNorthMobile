@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/etablissement.dart';
+import '../models/patient.dart';
 
 // Service tres simple qui centralise les appels HTTP.
 class ApiService {
@@ -37,6 +38,50 @@ class ApiService {
     } catch (e) {
       // Erreur reseau, API eteinte, probleme JSON, etc.
       throw Exception('Impossible de charger les etablissements: $e');
+    }
+  }
+
+  // Methode de connexion:
+  // envoie email + password a l'API Symfony
+  // et retourne un objet Patient si la connexion reussit.
+  Future<Patient> login(String email, String password) async {
+    final Uri url = Uri.parse('$baseUrl/api/login');
+
+    try {
+      final http.Response response = await http.post(
+        url,
+        headers: <String, String>{'Content-Type': 'application/json'},
+        body: jsonEncode(<String, String>{
+          'email': email,
+          'password': password,
+        }),
+      );
+
+      final dynamic decodedBody = jsonDecode(response.body);
+
+      // On attend un objet JSON.
+      if (decodedBody is! Map<String, dynamic>) {
+        throw Exception('Reponse API invalide.');
+      }
+
+      final bool success = decodedBody['success'] == true;
+
+      // Cas de succes: on transforme "user" en objet Patient.
+      if (response.statusCode == 200 && success) {
+        final dynamic userJson = decodedBody['user'];
+        if (userJson is Map<String, dynamic>) {
+          return Patient.fromJson(userJson);
+        } else {
+          throw Exception('Utilisateur introuvable dans la reponse API.');
+        }
+      }
+
+      // Cas d'echec: on essaie de lire un message d'erreur du backend.
+      final String apiMessage =
+          decodedBody['message']?.toString() ?? 'Identifiants incorrects.';
+      throw Exception(apiMessage);
+    } catch (e) {
+      throw Exception('Connexion impossible: $e');
     }
   }
 }
