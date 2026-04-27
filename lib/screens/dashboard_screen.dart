@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/patient.dart';
+import 'alarmes_screen.dart';
 import 'dossier_screen.dart';
 import 'login_screen.dart';
 import 'options_screen.dart';
@@ -84,10 +85,23 @@ class DashboardScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Text('Mes alarmes medicaments'),
+                  InkWell(
+                    onTap: () {
+                      // Navigation vers la page "Mes alarmes medicaments".
+                      // On transmet le patient pour reutiliser patient.id.
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext context) =>
+                              AlarmesScreen(patient: patient),
+                        ),
+                      );
+                    },
+                    child: const Card(
+                      child: Padding(
+                        padding: EdgeInsets.all(16),
+                        child: Text('Mes alarmes medicaments'),
+                      ),
                     ),
                   ),
                 ],
