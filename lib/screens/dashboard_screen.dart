@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/patient.dart';
 import 'dossier_screen.dart';
 import 'login_screen.dart';
+import 'options_screen.dart';
 import 'reservations_screen.dart';
 
 // Ecran simple affiche apres connexion reussie.
@@ -64,10 +65,23 @@ class DashboardScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Text('Mes options'),
+                  InkWell(
+                    onTap: () {
+                      // Navigation vers la page "Mes options".
+                      // On transmet le patient pour reutiliser patient.id.
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext context) =>
+                              OptionsScreen(patient: patient),
+                        ),
+                      );
+                    },
+                    child: const Card(
+                      child: Padding(
+                        padding: EdgeInsets.all(16),
+                        child: Text('Mes options'),
+                      ),
                     ),
                   ),
                   const Card(

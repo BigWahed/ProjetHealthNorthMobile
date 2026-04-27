@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/etablissement.dart';
+import '../models/option_patient.dart';
 import '../models/patient.dart';
 import '../models/reservation.dart';
 
@@ -182,6 +183,57 @@ class ApiService {
       throw Exception('Format de reservations non reconnu.');
     } catch (e) {
       throw Exception('Erreur lors du chargement des reservations: $e');
+    }
+  }
+
+  // Recupere les options du patient.
+  // IMPORTANT:
+  // l'id du patient vient de la reponse du login (/api/login).
+  // Route utilisee:
+  // GET /api/mobile/patient/{id}/options
+  Future<List<OptionPatient>> getOptions(int patientId) async {
+    final Uri url = Uri.parse('$baseUrl/api/mobile/patient/$patientId/options');
+
+    try {
+      final http.Response response = await http.get(url);
+      final dynamic decodedBody = jsonDecode(response.body);
+
+      if (response.statusCode != 200) {
+        if (decodedBody is Map<String, dynamic>) {
+          final String apiMessage =
+              decodedBody['message']?.toString() ??
+              'Impossible de recuperer les options.';
+          throw Exception(apiMessage);
+        }
+        throw Exception('Erreur serveur (${response.statusCode}).');
+      }
+
+      // Cas 1: la reponse est directement une liste JSON.
+      if (decodedBody is List) {
+        return decodedBody
+            .map(
+              (dynamic item) =>
+                  OptionPatient.fromJson(item as Map<String, dynamic>),
+            )
+            .toList();
+      }
+
+      // Cas 2: la liste est dans une cle "options".
+      if (decodedBody is Map<String, dynamic> &&
+          decodedBody['options'] is List) {
+        final List<dynamic> optionsJson =
+            decodedBody['options'] as List<dynamic>;
+        return optionsJson
+            .map(
+              (dynamic item) =>
+                  OptionPatient.fromJson(item as Map<String, dynamic>),
+            )
+            .toList();
+      }
+
+      throw Exception('Format d options non reconnu.');
+    } catch (e) {
+      throw Exception('Erreur lors du chargement des options: $e');
     }
   }
 }
