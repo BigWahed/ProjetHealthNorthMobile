@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/patient.dart';
+import 'dossier_screen.dart';
 import 'login_screen.dart';
 
 // Ecran simple affiche apres connexion reussie.
@@ -22,26 +23,40 @@ class DashboardScreen extends StatelessWidget {
             const SizedBox(height: 16),
             Expanded(
               child: ListView(
-                children: const <Widget>[
-                  Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Text('Mon dossier patient'),
+                children: <Widget>[
+                  InkWell(
+                    onTap: () {
+                      // Navigation vers la page "Mon dossier patient".
+                      // On transmet l'objet patient recu au login.
+                      // Son id sera utilise pour l'appel API mobile.
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext context) =>
+                              DossierScreen(patient: patient),
+                        ),
+                      );
+                    },
+                    child: const Card(
+                      child: Padding(
+                        padding: EdgeInsets.all(16),
+                        child: Text('Mon dossier patient'),
+                      ),
                     ),
                   ),
-                  Card(
+                  const Card(
                     child: Padding(
                       padding: EdgeInsets.all(16),
                       child: Text('Mes reservations'),
                     ),
                   ),
-                  Card(
+                  const Card(
                     child: Padding(
                       padding: EdgeInsets.all(16),
                       child: Text('Mes options'),
                     ),
                   ),
-                  Card(
+                  const Card(
                     child: Padding(
                       padding: EdgeInsets.all(16),
                       child: Text('Mes alarmes medicaments'),

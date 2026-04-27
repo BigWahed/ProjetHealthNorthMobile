@@ -84,4 +84,49 @@ class ApiService {
       throw Exception('Connexion impossible: $e');
     }
   }
+
+  // Recupere le dossier patient depuis l'API Symfony mobile.
+  // IMPORTANT:
+  // l'id du patient vient de la reponse du login (/api/login).
+  // Ensuite, on appelle la route mobile:
+  // GET /api/mobile/patient/{id}/dossier
+  Future<Patient> getPatientDossier(int patientId) async {
+    final Uri url = Uri.parse('$baseUrl/api/mobile/patient/$patientId/dossier');
+
+    try {
+      final http.Response response = await http.get(url);
+      final dynamic decodedBody = jsonDecode(response.body);
+
+      // On attend une reponse JSON objet.
+      if (decodedBody is! Map<String, dynamic>) {
+        throw Exception('Reponse API invalide.');
+      }
+
+      if (response.statusCode != 200) {
+        final String apiMessage =
+            decodedBody['message']?.toString() ??
+            'Impossible de recuperer le dossier patient.';
+        throw Exception(apiMessage);
+      }
+
+      // Cas 1 (frequent): { "success": true, "patient": { ... } }
+      if (decodedBody['success'] == true && decodedBody['patient'] is Map) {
+        return Patient.fromJson(decodedBody['patient'] as Map<String, dynamic>);
+      }
+
+      // Cas 2 possible: { "success": true, "user": { ... } }
+      if (decodedBody['success'] == true && decodedBody['user'] is Map) {
+        return Patient.fromJson(decodedBody['user'] as Map<String, dynamic>);
+      }
+
+      // Cas 3 possible: l'objet patient est directement a la racine.
+      if (decodedBody['id'] != null || decodedBody['email'] != null) {
+        return Patient.fromJson(decodedBody);
+      }
+
+      throw Exception('Format de dossier patient non reconnu.');
+    } catch (e) {
+      throw Exception('Erreur lors du chargement du dossier patient: $e');
+    }
+  }
 }
