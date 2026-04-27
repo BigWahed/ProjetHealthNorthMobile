@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import '../models/patient.dart';
 import '../services/api_service.dart';
 
-// Ecran "Mon dossier patient".
-// Au chargement de la page, on appelle l'API puis on affiche les informations.
+// Ecran "Mon dossier patient":
+// on garde la logique API et on ameliore l'affichage visuel de facon simple.
 class DossierScreen extends StatefulWidget {
-  // Patient recu depuis le login/dashboard.
-  // On reutilise son id pour appeler la route mobile dossier.
   final Patient patient;
 
   const DossierScreen({super.key, required this.patient});
@@ -28,10 +26,9 @@ class _DossierScreenState extends State<DossierScreen> {
     _loadDossier();
   }
 
-  // Charge les donnees du dossier patient depuis l'API.
+  // Charge les donnees du dossier patient depuis l'API mobile.
   Future<void> _loadDossier() async {
     try {
-      // Ici, on utilise l'id issu de la reponse /api/login.
       final Patient patient = await _apiService.getPatientDossier(
         widget.patient.id,
       );
@@ -47,21 +44,46 @@ class _DossierScreenState extends State<DossierScreen> {
     }
   }
 
-  // Petite methode utilitaire pour creer une card lisible.
+  // Card reutilisable pour une ligne d'information patient.
   Widget _buildInfoCard(String titre, String valeur, IconData icon) {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Column(
+        child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Icon(icon),
-            const Padding(padding: EdgeInsets.only(top: 6)),
-            Text(titre),
-            const Padding(padding: EdgeInsets.only(top: 4)),
-            Text(valeur.isEmpty ? '-' : valeur),
+            Icon(icon, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    titre,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    valeur.isEmpty ? '-' : valeur,
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildMessageCard(String message, {Color? color}) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Text(message, style: TextStyle(color: color)),
       ),
     );
   }
@@ -69,20 +91,15 @@ class _DossierScreenState extends State<DossierScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mon dossier patient')),
+      appBar: AppBar(title: const Text('Health NORTH - Dossier patient')),
       body: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         child: _isLoading
             ? const Center(child: CircularProgressIndicator())
             : _errorMessage.isNotEmpty
             ? ListView(
                 children: <Widget>[
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Text(_errorMessage),
-                    ),
-                  ),
+                  _buildMessageCard(_errorMessage, color: Colors.red),
                 ],
               )
             : ListView(

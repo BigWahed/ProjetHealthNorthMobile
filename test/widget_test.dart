@@ -10,7 +10,7 @@ void main() {
     await tester.pumpWidget(const HealthNorthApp());
 
     // Verifie les textes importants de l'ecran.
-    expect(find.text('Health NORTH - Connexion'), findsOneWidget);
+    expect(find.text('Health NORTH'), findsOneWidget);
     expect(find.text('Se connecter'), findsOneWidget);
   });
 }

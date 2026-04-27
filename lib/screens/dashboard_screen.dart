@@ -1,17 +1,54 @@
 import 'package:flutter/material.dart';
 import '../models/patient.dart';
+import '../widgets/dashboard_menu_card.dart';
 import 'alarmes_screen.dart';
 import 'dossier_screen.dart';
 import 'login_screen.dart';
 import 'options_screen.dart';
 import 'reservations_screen.dart';
 
-// Ecran simple affiche apres connexion reussie.
-// On montre un message de bienvenue et des cartes de menu.
+// Dashboard patient:
+// ecran central qui propose les 4 menus principaux de l'application.
 class DashboardScreen extends StatelessWidget {
   final Patient patient;
 
   const DashboardScreen({super.key, required this.patient});
+
+  // En-tete principal du dashboard (identite visuelle simple).
+  Widget _buildHeader() {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Image.asset('assets/images/logohealthnorth.png', height: 44),
+                const SizedBox(width: 10),
+                const Icon(Icons.local_hospital, size: 24),
+                const SizedBox(width: 8),
+                const Text(
+                  'Health NORTH',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              'Bienvenue ${patient.prenom} ${patient.nom}',
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Espace patient',
+              style: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,18 +57,17 @@ class DashboardScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('Bienvenue ${patient.prenom} ${patient.nom}'),
-            const SizedBox(height: 16),
+            _buildHeader(),
+            const SizedBox(height: 12),
             Expanded(
               child: ListView(
                 children: <Widget>[
-                  InkWell(
+                  DashboardMenuCard(
+                    icon: Icons.folder_shared_outlined,
+                    title: 'Mon dossier patient',
+                    subtitle: 'Consulter mes informations personnelles',
                     onTap: () {
-                      // Navigation vers la page "Mon dossier patient".
-                      // On transmet l'objet patient recu au login.
-                      // Son id sera utilise pour l'appel API mobile.
                       Navigator.push(
                         context,
                         MaterialPageRoute<void>(
@@ -40,17 +76,12 @@ class DashboardScreen extends StatelessWidget {
                         ),
                       );
                     },
-                    child: const Card(
-                      child: Padding(
-                        padding: EdgeInsets.all(16),
-                        child: Text('Mon dossier patient'),
-                      ),
-                    ),
                   ),
-                  InkWell(
+                  DashboardMenuCard(
+                    icon: Icons.event_note_outlined,
+                    title: 'Mes reservations',
+                    subtitle: 'Voir mes rendez-vous',
                     onTap: () {
-                      // Navigation vers la page "Mes reservations".
-                      // On transmet le patient pour reutiliser patient.id.
                       Navigator.push(
                         context,
                         MaterialPageRoute<void>(
@@ -59,17 +90,12 @@ class DashboardScreen extends StatelessWidget {
                         ),
                       );
                     },
-                    child: const Card(
-                      child: Padding(
-                        padding: EdgeInsets.all(16),
-                        child: Text('Mes reservations'),
-                      ),
-                    ),
                   ),
-                  InkWell(
+                  DashboardMenuCard(
+                    icon: Icons.tune_outlined,
+                    title: 'Mes options',
+                    subtitle: 'Consulter mes options patient',
                     onTap: () {
-                      // Navigation vers la page "Mes options".
-                      // On transmet le patient pour reutiliser patient.id.
                       Navigator.push(
                         context,
                         MaterialPageRoute<void>(
@@ -78,17 +104,12 @@ class DashboardScreen extends StatelessWidget {
                         ),
                       );
                     },
-                    child: const Card(
-                      child: Padding(
-                        padding: EdgeInsets.all(16),
-                        child: Text('Mes options'),
-                      ),
-                    ),
                   ),
-                  InkWell(
+                  DashboardMenuCard(
+                    icon: Icons.medication_outlined,
+                    title: 'Mes alarmes medicaments',
+                    subtitle: 'Voir mes rappels de prise',
                     onTap: () {
-                      // Navigation vers la page "Mes alarmes medicaments".
-                      // On transmet le patient pour reutiliser patient.id.
                       Navigator.push(
                         context,
                         MaterialPageRoute<void>(
@@ -97,27 +118,25 @@ class DashboardScreen extends StatelessWidget {
                         ),
                       );
                     },
-                    child: const Card(
-                      child: Padding(
-                        padding: EdgeInsets.all(16),
-                        child: Text('Mes alarmes medicaments'),
-                      ),
-                    ),
                   ),
                 ],
               ),
             ),
-            ElevatedButton(
-              onPressed: () {
-                // Retour au login et suppression de l'ecran courant.
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (BuildContext context) => const LoginScreen(),
-                  ),
-                );
-              },
-              child: const Text('Se deconnecter'),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () {
+                  // Deconnexion: retour ecran login.
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (BuildContext context) => const LoginScreen(),
+                    ),
+                  );
+                },
+                child: const Text('Se deconnecter'),
+              ),
             ),
           ],
         ),

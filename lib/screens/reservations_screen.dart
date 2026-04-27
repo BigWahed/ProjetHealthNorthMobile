@@ -3,8 +3,8 @@ import '../models/patient.dart';
 import '../models/reservation.dart';
 import '../services/api_service.dart';
 
-// Ecran "Mes reservations".
-// On charge les rendez-vous du patient avec son id recu apres login.
+// Ecran "Mes reservations":
+// on recupere les rendez-vous du patient et on les affiche de facon lisible.
 class ReservationsScreen extends StatefulWidget {
   final Patient patient;
 
@@ -27,7 +27,6 @@ class _ReservationsScreenState extends State<ReservationsScreen> {
     _loadReservations();
   }
 
-  // Charge les reservations depuis l'API mobile Symfony.
   Future<void> _loadReservations() async {
     try {
       final List<Reservation> data = await _apiService.getReservations(
@@ -45,7 +44,6 @@ class _ReservationsScreenState extends State<ReservationsScreen> {
     }
   }
 
-  // Card simple pour afficher une reservation.
   Widget _buildReservationCard(Reservation reservation) {
     return Card(
       child: Padding(
@@ -53,6 +51,11 @@ class _ReservationsScreenState extends State<ReservationsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
+            const Text(
+              'Reservation',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 8),
             Text('Date et heure: ${reservation.dateHeure}'),
             Text('Etablissement: ${reservation.etablissement}'),
             Text('Type d intervention: ${reservation.typeIntervention}'),
@@ -64,34 +67,33 @@ class _ReservationsScreenState extends State<ReservationsScreen> {
     );
   }
 
+  Widget _buildMessageCard(String message, {Color? color}) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Text(message, style: TextStyle(color: color)),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mes reservations')),
+      appBar: AppBar(title: const Text('Health NORTH - Mes reservations')),
       body: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         child: _isLoading
             ? const Center(child: CircularProgressIndicator())
             : _errorMessage.isNotEmpty
             ? ListView(
                 children: <Widget>[
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Text(_errorMessage),
-                    ),
-                  ),
+                  _buildMessageCard(_errorMessage, color: Colors.red),
                 ],
               )
             : _reservations.isEmpty
             ? ListView(
-                children: const <Widget>[
-                  Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(12),
-                      child: Text('Aucune reservation trouvee.'),
-                    ),
-                  ),
+                children: <Widget>[
+                  _buildMessageCard('Aucune reservation trouvee.'),
                 ],
               )
             : ListView(

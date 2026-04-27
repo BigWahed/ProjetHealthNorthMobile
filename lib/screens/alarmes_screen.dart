@@ -3,8 +3,8 @@ import '../models/alarme_medicament.dart';
 import '../models/patient.dart';
 import '../services/api_service.dart';
 
-// Ecran "Mes alarmes medicaments".
-// On charge les donnees avec l'id du patient recu apres login.
+// Ecran "Mes alarmes medicaments":
+// liste des rappels de prise renvoyes par l'API pour le patient connecte.
 class AlarmesScreen extends StatefulWidget {
   final Patient patient;
 
@@ -27,7 +27,6 @@ class _AlarmesScreenState extends State<AlarmesScreen> {
     _loadAlarmes();
   }
 
-  // Charge les alarmes depuis l'API mobile.
   Future<void> _loadAlarmes() async {
     try {
       final List<AlarmeMedicament> data = await _apiService
@@ -44,7 +43,6 @@ class _AlarmesScreenState extends State<AlarmesScreen> {
     }
   }
 
-  // Card simple pour afficher une alarme medicament.
   Widget _buildAlarmeCard(AlarmeMedicament alarme) {
     return Card(
       child: Padding(
@@ -52,6 +50,11 @@ class _AlarmesScreenState extends State<AlarmesScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
+            const Text(
+              'Alarme medicament',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 8),
             Text('Medicament: ${alarme.medicament}'),
             Text('Posologie: ${alarme.posologie}'),
             Text('Frequence: ${alarme.frequence}'),
@@ -62,34 +65,33 @@ class _AlarmesScreenState extends State<AlarmesScreen> {
     );
   }
 
+  Widget _buildMessageCard(String message, {Color? color}) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Text(message, style: TextStyle(color: color)),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mes alarmes medicaments')),
+      appBar: AppBar(title: const Text('Health NORTH - Alarmes medicaments')),
       body: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         child: _isLoading
             ? const Center(child: CircularProgressIndicator())
             : _errorMessage.isNotEmpty
             ? ListView(
                 children: <Widget>[
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Text(_errorMessage),
-                    ),
-                  ),
+                  _buildMessageCard(_errorMessage, color: Colors.red),
                 ],
               )
             : _alarmes.isEmpty
             ? ListView(
-                children: const <Widget>[
-                  Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(12),
-                      child: Text('Aucune alarme de medicament trouvee.'),
-                    ),
-                  ),
+                children: <Widget>[
+                  _buildMessageCard('Aucune alarme de medicament trouvee.'),
                 ],
               )
             : ListView(

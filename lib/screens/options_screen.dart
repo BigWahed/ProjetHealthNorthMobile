@@ -3,8 +3,8 @@ import '../models/option_patient.dart';
 import '../models/patient.dart';
 import '../services/api_service.dart';
 
-// Ecran "Mes options".
-// On charge les options du patient via son id recu apres login.
+// Ecran "Mes options":
+// on affiche les options renvoyees par l'API pour le patient connecte.
 class OptionsScreen extends StatefulWidget {
   final Patient patient;
 
@@ -27,7 +27,6 @@ class _OptionsScreenState extends State<OptionsScreen> {
     _loadOptions();
   }
 
-  // Charge les options du patient depuis l'API mobile.
   Future<void> _loadOptions() async {
     try {
       final List<OptionPatient> data = await _apiService.getOptions(
@@ -45,7 +44,6 @@ class _OptionsScreenState extends State<OptionsScreen> {
     }
   }
 
-  // Card simple pour afficher une option.
   Widget _buildOptionCard(OptionPatient option) {
     return Card(
       child: Padding(
@@ -53,6 +51,11 @@ class _OptionsScreenState extends State<OptionsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
+            const Text(
+              'Option',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 8),
             Text('Libelle: ${option.libelle}'),
             Text('Description: ${option.description}'),
             Text('Statut: ${option.statut}'),
@@ -62,35 +65,32 @@ class _OptionsScreenState extends State<OptionsScreen> {
     );
   }
 
+  Widget _buildMessageCard(String message, {Color? color}) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Text(message, style: TextStyle(color: color)),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mes options')),
+      appBar: AppBar(title: const Text('Health NORTH - Mes options')),
       body: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         child: _isLoading
             ? const Center(child: CircularProgressIndicator())
             : _errorMessage.isNotEmpty
             ? ListView(
                 children: <Widget>[
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Text(_errorMessage),
-                    ),
-                  ),
+                  _buildMessageCard(_errorMessage, color: Colors.red),
                 ],
               )
             : _options.isEmpty
             ? ListView(
-                children: const <Widget>[
-                  Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(12),
-                      child: Text('Aucune option trouvee.'),
-                    ),
-                  ),
-                ],
+                children: <Widget>[_buildMessageCard('Aucune option trouvee.')],
               )
             : ListView(
                 children: _options
