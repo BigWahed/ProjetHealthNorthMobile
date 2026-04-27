@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../models/patient.dart';
 import '../widgets/dashboard_menu_card.dart';
 import 'alarmes_screen.dart';
@@ -7,14 +7,11 @@ import 'login_screen.dart';
 import 'options_screen.dart';
 import 'reservations_screen.dart';
 
-// Dashboard patient:
-// ecran central qui propose les 4 menus principaux de l'application.
 class DashboardScreen extends StatelessWidget {
   final Patient patient;
 
   const DashboardScreen({super.key, required this.patient});
 
-  // En-tete principal du dashboard (identite visuelle simple).
   Widget _buildHeader() {
     return Card(
       child: Padding(
@@ -127,7 +124,6 @@ class DashboardScreen extends StatelessWidget {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () {
-                  // Deconnexion: retour ecran login.
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute<void>(

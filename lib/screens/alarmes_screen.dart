@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../models/alarme_medicament.dart';
 import '../models/patient.dart';
 import '../services/api_service.dart';
 
-// Ecran "Mes alarmes medicaments":
-// liste des rappels de prise renvoyes par l'API pour le patient connecte.
 class AlarmesScreen extends StatefulWidget {
   final Patient patient;
 

@@ -1,6 +1,4 @@
-// Modele AlarmeMedicament:
-// cette classe represente un rappel ou une prise de medicament.
-class AlarmeMedicament {
+﻿class AlarmeMedicament {
   final String medicament;
   final String posologie;
   final String frequence;
@@ -13,8 +11,6 @@ class AlarmeMedicament {
     required this.momentPrise,
   });
 
-  // Transforme un JSON de l'API en objet Dart AlarmeMedicament.
-  // On accepte aussi snake_case si besoin.
   factory AlarmeMedicament.fromJson(Map<String, dynamic> json) {
     return AlarmeMedicament(
       medicament: json['medicament'] ?? '',

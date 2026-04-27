@@ -56,7 +56,7 @@ flutter run
 - Côté navigateur PC : `http://127.0.0.1:8000`
 - Côté émulateur Android : `http://10.0.2.2:8000`
 
-Explication simple :  
+Explication :  
 `10.0.2.2` est l’adresse spéciale qui permet à l’émulateur Android d’accéder au serveur local du PC.
 
 ## 8. Compte de test
@@ -78,7 +78,7 @@ Explication simple :
 - `GET /api/mobile/patient/{id}/options`
 - `GET /api/mobile/patient/{id}/alarmes-medicaments`
 
-## 11. Architecture simple
+## 11. Architecture
 Schéma de fonctionnement :
 
 ```text

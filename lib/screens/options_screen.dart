@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../models/option_patient.dart';
 import '../models/patient.dart';
 import '../services/api_service.dart';
 
-// Ecran "Mes options":
-// on affiche les options renvoyees par l'API pour le patient connecte.
 class OptionsScreen extends StatefulWidget {
   final Patient patient;
 

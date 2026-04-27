@@ -1,9 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../models/patient.dart';
 import '../services/api_service.dart';
 
-// Ecran "Mon dossier patient":
-// on garde la logique API et on ameliore l'affichage visuel de facon simple.
 class DossierScreen extends StatefulWidget {
   final Patient patient;
 
@@ -26,7 +24,6 @@ class _DossierScreenState extends State<DossierScreen> {
     _loadDossier();
   }
 
-  // Charge les donnees du dossier patient depuis l'API mobile.
   Future<void> _loadDossier() async {
     try {
       final Patient patient = await _apiService.getPatientDossier(
@@ -44,7 +41,6 @@ class _DossierScreenState extends State<DossierScreen> {
     }
   }
 
-  // Card reutilisable pour une ligne d'information patient.
   Widget _buildInfoCard(String titre, String valeur, IconData icon) {
     return Card(
       child: Padding(

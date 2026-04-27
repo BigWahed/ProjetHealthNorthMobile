@@ -1,6 +1,4 @@
-// Modele Patient:
-// cette classe represente les donnees utilisateur recues apres connexion.
-class Patient {
+﻿class Patient {
   final int id;
   final String email;
   final String nom;
@@ -31,22 +29,6 @@ class Patient {
     required this.medecinTraitant,
   });
 
-  // Transforme un JSON en objet Patient.
-  // Exemple de JSON attendu:
-  // {
-  //   "id": 1,
-  //   "email": "...",
-  //   "nom": "...",
-  //   "prenom": "...",
-  //   "roles": ["ROLE_PATIENT"]
-  //   "telephone": "...",
-  //   "adresse": "...",
-  //   "dateNaissance": "...",
-  //   "numeroSecuriteSociale": "...",
-  //   "personneContact": "...",
-  //   "telephonePersonneContact": "...",
-  //   "medecinTraitant": "..."
-  // }
   factory Patient.fromJson(Map<String, dynamic> json) {
     return Patient(
       id: json['id'] ?? 0,

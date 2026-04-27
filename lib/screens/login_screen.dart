@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../models/patient.dart';
 import '../services/api_service.dart';
 import 'dashboard_screen.dart';
 
-// Ecran de connexion:
-// on garde la logique existante, et on ameliore uniquement la presentation UI.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -29,7 +27,6 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  // Methode appelee quand l'utilisateur clique sur "Se connecter".
   Future<void> _handleLogin() async {
     if (!_formKey.currentState!.validate()) {
       return;
@@ -50,7 +47,6 @@ class _LoginScreenState extends State<LoginScreen> {
         return;
       }
 
-      // Navigation vers le dashboard (logique inchangee).
       Navigator.pushReplacement(
         context,
         MaterialPageRoute<void>(
@@ -70,7 +66,6 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  // En-tete simple et lisible (logo + identite visuelle).
   Widget _buildHeader() {
     return Column(
       children: <Widget>[
@@ -110,7 +105,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 8),
                 _buildHeader(),
                 const SizedBox(height: 18),
-                // Le formulaire est place dans une Card pour un rendu plus propre.
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -145,7 +139,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           },
                         ),
                         const SizedBox(height: 16),
-                        // Bouton plus large et visuellement coherent avec le theme global.
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(

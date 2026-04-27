@@ -1,7 +1,7 @@
 # Fiche de tests fonctionnels - Application mobile Flutter Health NORTH
 
 ## Introduction
-Cette fiche présente des tests manuels simples pour valider les fonctionnalités principales de l'application mobile Health NORTH.  
+Cette fiche présente des tests manuels pour valider les fonctionnalités principales de l'application mobile Health NORTH.  
 L'application est destinée aux patients et communique avec l'API Symfony de l'application web (base de données commune via API).
 
 ## Statut proposé
@@ -22,5 +22,5 @@ L'application est destinée aux patients et communique avec l'API Symfony de l'a
 | 8 | Consultation des alarmes médicaments | Patient connecté | Cliquer sur **Mes alarmes médicaments** | La liste des alarmes ou prises de médicaments du patient s’affiche | À tester |
 | 9 | Déconnexion | Patient connecté sur le dashboard | Cliquer sur **Se déconnecter** | L’utilisateur revient à l’écran de connexion | À tester |
 | 10 | Communication avec l’API Symfony | Serveur Symfony lancé ; application mobile lancée | Se connecter ; ouvrir une page qui récupère des données API | Les données affichées proviennent bien de l’API Symfony | À tester |
-| 11 | Erreur lorsque le serveur Symfony est arrêté | Application mobile lancée ; serveur Symfony arrêté | Essayer de se connecter ou d’ouvrir une page API | Un message d’erreur simple est affiché ; l’application ne se ferme pas brutalement | À tester |
+| 11 | Erreur lorsque le serveur Symfony est arrêté | Application mobile lancée ; serveur Symfony arrêté | Essayer de se connecter ou d’ouvrir une page API | Un message d’erreur est affiché ; l’application ne se ferme pas brutalement | À tester |
 | 12 | Vérification de l’accès aux données du bon patient | Patient connecté | Consulter le dossier, les réservations et les alarmes | Seules les données du patient connecté sont affichées | À tester |

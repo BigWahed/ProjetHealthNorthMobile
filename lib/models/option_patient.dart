@@ -1,6 +1,4 @@
-// Modele OptionPatient:
-// cette classe represente une option visible dans "Mes options".
-class OptionPatient {
+﻿class OptionPatient {
   final int id;
   final String libelle;
   final String description;
@@ -13,8 +11,6 @@ class OptionPatient {
     required this.statut,
   });
 
-  // Transforme un JSON de l'API en objet Dart OptionPatient.
-  // On garde des valeurs par defaut pour eviter les crashs.
   factory OptionPatient.fromJson(Map<String, dynamic> json) {
     return OptionPatient(
       id: json['id'] ?? 0,

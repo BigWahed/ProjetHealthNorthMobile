@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../models/etablissement.dart';
 import '../services/api_service.dart';
 
-// Ecran simple pour tester la communication Flutter -> API Symfony.
 class ApiTestScreen extends StatefulWidget {
   const ApiTestScreen({super.key});
 
@@ -13,16 +12,12 @@ class ApiTestScreen extends StatefulWidget {
 class _ApiTestScreenState extends State<ApiTestScreen> {
   final ApiService _apiService = ApiService();
 
-  // Liste des etablissements recuperee depuis l'API.
   List<Etablissement> _etablissements = <Etablissement>[];
 
-  // Variables d'etat pour l'interface.
   bool _isLoading = false;
   String _errorMessage = '';
 
-  // Methode appelee quand on clique sur "Tester l'API".
   Future<void> _testerApi() async {
-    // setState permet de mettre a jour l'ecran.
     setState(() {
       _isLoading = true;
       _errorMessage = '';

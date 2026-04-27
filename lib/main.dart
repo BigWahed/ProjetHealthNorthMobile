@@ -1,27 +1,21 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'screens/login_screen.dart';
 
-// Point d'entree de l'application.
-// On lance maintenant l'ecran de connexion.
 void main() {
   runApp(const HealthNorthApp());
 }
 
-// Widget principal de l'application.
-// Pour cette etape, l'ecran principal est LoginScreen.
 class HealthNorthApp extends StatelessWidget {
   const HealthNorthApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Palette simple "bleu medical" + tons clairs pour toute l'application.
     const Color medicalBlue = Color(0xFF1565C0);
     const Color lightBlue = Color(0xFFE3F2FD);
 
     return MaterialApp(
       title: 'Health NORTH',
       debugShowCheckedModeBanner: false,
-      // Theme global: AppBar, boutons, champs de saisie et cartes homogenes.
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: medicalBlue,

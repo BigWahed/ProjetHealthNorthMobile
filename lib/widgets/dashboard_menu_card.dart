@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
-// Widget reutilisable tres simple pour les cartes du dashboard.
-// Objectif: eviter de dupliquer le meme code 4 fois.
 class DashboardMenuCard extends StatelessWidget {
   final IconData icon;
   final String title;

@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../models/patient.dart';
 import '../models/reservation.dart';
 import '../services/api_service.dart';
 
-// Ecran "Mes reservations":
-// on recupere les rendez-vous du patient et on les affiche de facon lisible.
 class ReservationsScreen extends StatefulWidget {
   final Patient patient;
 
