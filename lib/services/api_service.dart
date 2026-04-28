@@ -7,7 +7,8 @@ import '../models/patient.dart';
 import '../models/reservation.dart';
 
 class ApiService {
-  static const String baseUrl = 'http://10.0.2.2:8000';
+  // L'application mobile consomme maintenant l'API Symfony dediee (port 8001).
+  static const String baseUrl = 'http://10.0.2.2:8001';
 
   Future<List<Etablissement>> getEtablissements() async {
     final Uri url = Uri.parse('$baseUrl/api/etablissements');
