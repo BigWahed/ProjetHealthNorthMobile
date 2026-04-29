@@ -1,4 +1,5 @@
 ﻿import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../models/alarme_medicament.dart';
 import '../models/etablissement.dart';
@@ -7,8 +8,9 @@ import '../models/patient.dart';
 import '../models/reservation.dart';
 
 class ApiService {
-  // L'application mobile consomme maintenant l'API Symfony dediee (port 8001).
-  static const String baseUrl = 'http://10.0.2.2:8001';
+  // Web -> localhost du PC, Android emulator -> passerelle vers localhost du PC.
+  static String get baseUrl =>
+      kIsWeb ? 'http://127.0.0.1:8000' : 'http://10.0.2.2:8000';
 
   Future<List<Etablissement>> getEtablissements() async {
     final Uri url = Uri.parse('$baseUrl/api/etablissements');
@@ -19,6 +21,20 @@ class ApiService {
       if (response.statusCode == 200) {
         final dynamic decodedBody = jsonDecode(response.body);
 
+        if (decodedBody is Map<String, dynamic> &&
+            decodedBody['success'] == true &&
+            decodedBody['etablissements'] is List) {
+          final List<dynamic> etablissementsJson =
+              decodedBody['etablissements'] as List<dynamic>;
+          return etablissementsJson
+              .map(
+                (dynamic item) =>
+                    Etablissement.fromJson(item as Map<String, dynamic>),
+              )
+              .toList();
+        }
+
+        // Compatibilite simple si l'API renvoie directement une liste.
         if (decodedBody is List) {
           return decodedBody
               .map(
@@ -26,9 +42,9 @@ class ApiService {
                     Etablissement.fromJson(item as Map<String, dynamic>),
               )
               .toList();
-        } else {
-          throw Exception('Format JSON inattendu: une liste est attendue.');
         }
+
+        throw Exception('Format JSON inattendu pour les etablissements.');
       } else {
         throw Exception(
           'Erreur serveur (${response.statusCode}). Verifie l\'API Symfony.',
@@ -77,6 +93,43 @@ class ApiService {
     }
   }
 
+  Future<List<Map<String, dynamic>>> getTypesIntervention() async {
+    final Uri url = Uri.parse('$baseUrl/api/types-intervention');
+
+    try {
+      final http.Response response = await http.get(url);
+      final dynamic decodedBody = jsonDecode(response.body);
+
+      if (response.statusCode != 200) {
+        if (decodedBody is Map<String, dynamic>) {
+          final String apiMessage =
+              decodedBody['message']?.toString() ??
+              'Impossible de recuperer les types d intervention.';
+          throw Exception(apiMessage);
+        }
+        throw Exception('Erreur serveur (${response.statusCode}).');
+      }
+
+      if (decodedBody is Map<String, dynamic> &&
+          decodedBody['success'] == true &&
+          decodedBody['types'] is List) {
+        return (decodedBody['types'] as List<dynamic>)
+            .map((dynamic item) => item as Map<String, dynamic>)
+            .toList();
+      }
+
+      if (decodedBody is List) {
+        return decodedBody
+            .map((dynamic item) => item as Map<String, dynamic>)
+            .toList();
+      }
+
+      throw Exception('Format de types d intervention non reconnu.');
+    } catch (e) {
+      throw Exception('Erreur lors du chargement des types d intervention: $e');
+    }
+  }
+
   Future<Patient> getPatientDossier(int patientId) async {
     final Uri url = Uri.parse('$baseUrl/api/mobile/patient/$patientId/dossier');
 
@@ -97,10 +150,6 @@ class ApiService {
 
       if (decodedBody['success'] == true && decodedBody['patient'] is Map) {
         return Patient.fromJson(decodedBody['patient'] as Map<String, dynamic>);
-      }
-
-      if (decodedBody['success'] == true && decodedBody['user'] is Map) {
-        return Patient.fromJson(decodedBody['user'] as Map<String, dynamic>);
       }
 
       if (decodedBody['id'] != null || decodedBody['email'] != null) {
@@ -142,8 +191,7 @@ class ApiService {
       }
 
       if (decodedBody is Map<String, dynamic>) {
-        final dynamic listData =
-            decodedBody['reservations'] ?? decodedBody['rendezVous'];
+        final dynamic listData = decodedBody['rendezVous'];
         if (listData is List) {
           return listData
               .map(
@@ -233,8 +281,7 @@ class ApiService {
       }
 
       if (decodedBody is Map<String, dynamic>) {
-        final dynamic listData =
-            decodedBody['alarmesMedicaments'] ?? decodedBody['alarmes'];
+        final dynamic listData = decodedBody['alarmes'];
         if (listData is List) {
           return listData
               .map(
