@@ -1,26 +1,28 @@
 # Fiche de tests fonctionnels - Application mobile Flutter Health NORTH
 
 ## Introduction
-Cette fiche présente des tests manuels pour valider les fonctionnalités principales de l'application mobile Health NORTH.  
-L'application est destinée aux patients et communique avec l'API Symfony de l'application web (base de données commune via API).
+Tests manuels pour valider les fonctionnalites principales de l application mobile patient.
 
-## Statut proposé
-- `À tester`
+Architecture cible :
+- Mobile : `HealhNorthMobile`
+- API : `HealthNorthAPI` sur `http://127.0.0.1:8001`
+- Base commune : `health_north2` (via API)
+
+## Statut propose
+- `A tester`
 - `OK`
 - `KO`
 
-## Tableau des tests fonctionnels
-| Numéro du test | Fonctionnalité testée | Prérequis | Étapes | Résultat attendu | Statut |
+| N� | Fonctionnalite testee | Prerequis | Etapes | Resultat attendu | Statut |
 |---|---|---|---|---|---|
-| 1 | Lancement de l’application mobile | Émulateur Android lancé ; projet Flutter ouvert | Lancer `flutter run` | L’application s’ouvre correctement sur l’écran de connexion | À tester |
-| 2 | Connexion patient avec identifiants valides | Serveur Symfony lancé ; API accessible | Saisir `patient1@healthnorth.fr` ; saisir `Password123!` ; cliquer sur **Se connecter** | Connexion réussie ; redirection vers le dashboard mobile | À tester |
-| 3 | Connexion patient avec mauvais mot de passe | Application lancée | Saisir un email valide ; saisir un mauvais mot de passe ; cliquer sur **Se connecter** | Un message d’erreur est affiché ; l’utilisateur reste sur l’écran de connexion | À tester |
-| 4 | Affichage du dashboard mobile | Patient connecté | Observer le dashboard après connexion | Affichage du message de bienvenue ; affichage des cartes : Mon dossier patient, Mes réservations, Mes options, Mes alarmes médicaments | À tester |
-| 5 | Consultation du dossier patient | Patient connecté | Cliquer sur **Mon dossier patient** | Les informations du patient connecté s’affichent : nom, prénom, email, téléphone, adresse, numéro de sécurité sociale, personne à contacter, médecin traitant | À tester |
-| 6 | Consultation des réservations | Patient connecté | Cliquer sur **Mes réservations** | La liste des réservations du patient connecté s’affiche | À tester |
-| 7 | Consultation des options | Patient connecté | Cliquer sur **Mes options** | La liste des options du patient s’affiche | À tester |
-| 8 | Consultation des alarmes médicaments | Patient connecté | Cliquer sur **Mes alarmes médicaments** | La liste des alarmes ou prises de médicaments du patient s’affiche | À tester |
-| 9 | Déconnexion | Patient connecté sur le dashboard | Cliquer sur **Se déconnecter** | L’utilisateur revient à l’écran de connexion | À tester |
-| 10 | Communication avec l’API Symfony | Serveur Symfony lancé ; application mobile lancée | Se connecter ; ouvrir une page qui récupère des données API | Les données affichées proviennent bien de l’API Symfony | À tester |
-| 11 | Erreur lorsque le serveur Symfony est arrêté | Application mobile lancée ; serveur Symfony arrêté | Essayer de se connecter ou d’ouvrir une page API | Un message d’erreur est affiché ; l’application ne se ferme pas brutalement | À tester |
-| 12 | Vérification de l’accès aux données du bon patient | Patient connecté | Consulter le dossier, les réservations et les alarmes | Seules les données du patient connecté sont affichées | À tester |
+| 1 | Lancement app mobile | Emulateur lance + projet ouvert | `flutter run` | Ecran connexion affiche | A tester |
+| 2 | Connexion valide | API 8001 lancee | Saisir `patient1@healthnorth.fr` / `Password123!` | Connexion reussie + dashboard | A tester |
+| 3 | Connexion invalide | App lancee | Mauvais mot de passe | Message erreur, reste sur login | A tester |
+| 4 | Dashboard mobile | Patient connecte | Ouvrir dashboard | Cartes dossier/reservations/options/alarmes visibles | A tester |
+| 5 | Dossier patient | Patient connecte | Ouvrir "Mon dossier" | Infos patient chargees depuis API | A tester |
+| 6 | Reservations | Patient connecte | Ouvrir "Mes reservations" | Liste chargee depuis API | A tester |
+| 7 | Options | Patient connecte | Ouvrir "Mes options" | Liste chargee depuis API | A tester |
+| 8 | Alarmes medicaments | Patient connecte | Ouvrir "Mes alarmes medicaments" | Liste chargee depuis API | A tester |
+| 9 | Deconnexion | Patient connecte | Cliquer "Se deconnecter" | Retour ecran connexion | A tester |
+| 10 | API arretee | API stoppee | Ouvrir une page de donnees | Message erreur gere proprement | A tester |
+| 11 | Isolation patient | Patient connecte | Verifier dossier + listes | Donnees du patient connecte uniquement | A tester |

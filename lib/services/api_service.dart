@@ -1,4 +1,4 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../models/alarme_medicament.dart';
@@ -10,7 +10,15 @@ import '../models/reservation.dart';
 class ApiService {
   // Web -> localhost du PC, Android emulator -> passerelle vers localhost du PC.
   static String get baseUrl =>
-      kIsWeb ? 'http://127.0.0.1:8000' : 'http://10.0.2.2:8000';
+      kIsWeb ? 'http://127.0.0.1:8001' : 'http://10.0.2.2:8001';
+
+  dynamic _tryDecodeJson(String body) {
+    try {
+      return jsonDecode(body);
+    } catch (_) {
+      return null;
+    }
+  }
 
   Future<List<Etablissement>> getEtablissements() async {
     final Uri url = Uri.parse('$baseUrl/api/etablissements');
@@ -19,7 +27,7 @@ class ApiService {
       final http.Response response = await http.get(url);
 
       if (response.statusCode == 200) {
-        final dynamic decodedBody = jsonDecode(response.body);
+        final dynamic decodedBody = _tryDecodeJson(response.body);
 
         if (decodedBody is Map<String, dynamic> &&
             decodedBody['success'] == true &&
@@ -68,10 +76,10 @@ class ApiService {
         }),
       );
 
-      final dynamic decodedBody = jsonDecode(response.body);
+      final dynamic decodedBody = _tryDecodeJson(response.body);
 
       if (decodedBody is! Map<String, dynamic>) {
-        throw Exception('Reponse API invalide.');
+        throw Exception('Reponse API invalide (reponse non JSON). Verifie que l API tourne sur 8001.');
       }
 
       final bool success = decodedBody['success'] == true;
@@ -98,7 +106,7 @@ class ApiService {
 
     try {
       final http.Response response = await http.get(url);
-      final dynamic decodedBody = jsonDecode(response.body);
+      final dynamic decodedBody = _tryDecodeJson(response.body);
 
       if (response.statusCode != 200) {
         if (decodedBody is Map<String, dynamic>) {
@@ -135,10 +143,10 @@ class ApiService {
 
     try {
       final http.Response response = await http.get(url);
-      final dynamic decodedBody = jsonDecode(response.body);
+      final dynamic decodedBody = _tryDecodeJson(response.body);
 
       if (decodedBody is! Map<String, dynamic>) {
-        throw Exception('Reponse API invalide.');
+        throw Exception('Reponse API invalide (reponse non JSON). Verifie que l API tourne sur 8001.');
       }
 
       if (response.statusCode != 200) {
@@ -169,7 +177,7 @@ class ApiService {
 
     try {
       final http.Response response = await http.get(url);
-      final dynamic decodedBody = jsonDecode(response.body);
+      final dynamic decodedBody = _tryDecodeJson(response.body);
 
       if (response.statusCode != 200) {
         if (decodedBody is Map<String, dynamic>) {
@@ -213,7 +221,7 @@ class ApiService {
 
     try {
       final http.Response response = await http.get(url);
-      final dynamic decodedBody = jsonDecode(response.body);
+      final dynamic decodedBody = _tryDecodeJson(response.body);
 
       if (response.statusCode != 200) {
         if (decodedBody is Map<String, dynamic>) {
@@ -259,7 +267,7 @@ class ApiService {
 
     try {
       final http.Response response = await http.get(url);
-      final dynamic decodedBody = jsonDecode(response.body);
+      final dynamic decodedBody = _tryDecodeJson(response.body);
 
       if (response.statusCode != 200) {
         if (decodedBody is Map<String, dynamic>) {
@@ -298,3 +306,4 @@ class ApiService {
     }
   }
 }
+

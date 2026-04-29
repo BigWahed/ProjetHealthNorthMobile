@@ -1,17 +1,27 @@
-# healthnorthmobile
+# HealhNorthMobile
 
-A new Flutter project.
+Application mobile Flutter patient pour le projet Health NORTH.
 
-## Getting Started
+## Architecture
+- Web Symfony : `C:\xampp\htdocs\HealthNorth` (`http://127.0.0.1:8000`)
+- API Symfony separee : `C:\xampp\htdocs\HealthNorthAPI` (`http://127.0.0.1:8001`)
+- Mobile Flutter : `C:\Users\BigWahed\Documents\HealhNorthMobile`
+- Base commune : `health_north2` (acces uniquement via API)
 
-This project is a starting point for a Flutter application.
+## Demarrage rapide
+1. Lancer l API :
+```bash
+cd C:\xampp\htdocs\HealthNorthAPI
+php -S 127.0.0.1:8001 -t public
+```
 
-A few resources to get you started if this is your first Flutter project:
+2. Dans le projet mobile :
+```bash
+flutter pub get
+flutter run
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## URL API configurees
+Dans `lib/services/api_service.dart` :
+- Web : `http://127.0.0.1:8001`
+- Android Emulator : `http://10.0.2.2:8001`
